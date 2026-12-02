@@ -17,9 +17,9 @@
         extend: {
           colors: {
             auis: {
-              blue: '#051329',       /* Dark Blue */
-              navy: '#020A17',       /* Deeper Dark Blue */
-              lightBlue: '#0C244A',  /* Hover Dark Blue */
+              blue: '#051329',
+              navy: '#020A17',
+              lightBlue: '#0C244A',
               gold: '#D4AF37',
               goldBright: '#F4B41A',
               goldLight: '#FBF5E0',
@@ -49,14 +49,8 @@
     }
 
     @keyframes slideUpFade {
-      0% {
-        opacity: 0;
-        transform: translateY(28px) scale(0.97);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(28px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes slowZoomBg {
@@ -80,13 +74,8 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .animate-pop-in {
-      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .animate-fade-in {
-      animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .animate-pop-in { animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-fade-in { animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .welcome-item-1 {
       opacity: 0;
@@ -141,7 +130,6 @@
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Spin Wheel Styling */
     .wheel-ring {
       background: conic-gradient(
         #051329 0deg 45deg,
@@ -153,7 +141,7 @@
         #0C244A 270deg 315deg,
         #F4B41A 315deg 360deg
       );
-      transition: transform 2.3s cubic-bezier(0.15, 0.85, 0.2, 1);
+      transition: transform 2.2s cubic-bezier(0.15, 0.85, 0.2, 1);
     }
   </style>
 </head>
@@ -271,7 +259,7 @@
 
     <div class="mb-4">
       <h3 class="font-serif text-xl sm:text-2xl font-bold text-auis-blue">Select Difficulty Level</h3>
-      <p id="level-subtitle" class="text-slate-600 text-sm">Every level contains 10 randomized questions followed by instant grading and mistake explanations.</p>
+      <p id="level-subtitle" class="text-slate-600 text-sm">Every level contains randomized questions followed by instant grading and mistake explanations.</p>
     </div>
 
     <div id="levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -372,7 +360,6 @@
 
   <!-- ==================== GAME DATA & ENGINE ==================== -->
   <script>
-    // Fisher-Yates Shuffle Helper for Randomizing Questions & Options Every Time
     function shuffleArray(array) {
       const copy = [...array];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -382,7 +369,6 @@
       return copy;
     }
 
-    // Helper to shuffle multiple-choice options while preserving the right answer index
     function shuffleOptions(item) {
       const correctText = item.options[item.answer];
       const shuffledOpts = shuffleArray(item.options);
@@ -453,7 +439,7 @@
         id: 'picturespin',
         title: 'Picture Spin Wheel',
         shortDesc: 'Spin the wheel to reveal a picture, then pick its exact English name from 3 choices (15 questions).',
-        badge: 'Visual Spin • 15 Qs',
+        badge: 'Spin Wheel • 15 Qs',
         icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                </svg>`
@@ -468,13 +454,12 @@
       { id: 'level4', name: 'Level 4', tag: 'Advanced AUIS', desc: 'University-level academic English, subtle syntax, and advanced comprehension.' }
     ];
 
-    // ==================== GAME 7: PICTURE SPIN WHEEL BANK (15 QUESTIONS PER LEVEL) ====================
     const PICTURE_SPIN_BANK = {
       foundation: [
         { emoji: '📕', options: ['Book', 'Desk', 'Chair'], answer: 0, exp: 'This picture shows a Book (کتێب).' },
-        { emoji: '🍎', options: ['Banana', 'Apple', 'Orange'], answer: 1, exp: 'This picture shows a red Apple (سێو).' },
+        { emoji: '🍎', options: ['Banana', 'Apple', 'Orange'], answer: 1, exp: 'This picture shows an Apple (سێو).' },
         { emoji: '🚗', options: ['Bus', 'Bicycle', 'Car'], answer: 2, exp: 'This picture shows a Car (ئۆتۆمبێل).' },
-        { emoji: '🏠', options: ['House', 'Hospital', 'Market'], answer: 0, exp: 'This picture shows a House (خانوو).' },
+        { emoji: '🏠', options: ['House', 'Hospital', 'School'], answer: 0, exp: 'This picture shows a House (خانوو).' },
         { emoji: '🐶', options: ['Cat', 'Dog', 'Bird'], answer: 1, exp: 'This picture shows a Dog (سەگ).' },
         { emoji: '☀️', options: ['Moon', 'Cloud', 'Sun'], answer: 2, exp: 'This picture shows the Sun (خۆر).' },
         { emoji: '✏️', options: ['Pencil', 'Eraser', 'Ruler'], answer: 0, exp: 'This picture shows a Pencil (پێنووس).' },
@@ -482,7 +467,7 @@
         { emoji: '👟', options: ['Hat', 'Shirt', 'Shoe'], answer: 2, exp: 'This picture shows a Shoe (پێڵاو).' },
         { emoji: '🔑', options: ['Key', 'Door', 'Window'], answer: 0, exp: 'This picture shows a Key (کلیل).' },
         { emoji: '🌳', options: ['Flower', 'Tree', 'Grass'], answer: 1, exp: 'This picture shows a Tree (دار).' },
-        { emoji: '💧', options: ['Fire', 'Milk', 'Water'], answer: 2, exp: 'This picture shows a drop of Water (ئاو).' },
+        { emoji: '💧', options: ['Fire', 'Milk', 'Water'], answer: 2, exp: 'This picture shows Water (ئاو).' },
         { emoji: '🍞', options: ['Bread', 'Cheese', 'Egg'], answer: 0, exp: 'This picture shows Bread (نان).' },
         { emoji: '🎒', options: ['Suitcase', 'Backpack', 'Wallet'], answer: 1, exp: 'This picture shows a Backpack (جانتای پشت).' },
         { emoji: '🌙', options: ['Star', 'Rainbow', 'Moon'], answer: 2, exp: 'This picture shows the Moon (مانگ).' }
@@ -499,61 +484,61 @@
         { emoji: '📅', options: ['Notebook', 'Envelope', 'Calendar'], answer: 2, exp: 'This picture shows a Calendar (ڕۆژژمێر).' },
         { emoji: '🕶️', options: ['Sunglasses', 'Binoculars', 'Helmet'], answer: 0, exp: 'This picture shows Sunglasses (چاویلکەی هەتاو).' },
         { emoji: '🚂', options: ['Truck', 'Train', 'Tractor'], answer: 1, exp: 'This picture shows a Train (شەمەندەفەر).' },
-        { emoji: '🥗', options: ['Soup', 'Dessert', 'Salad'], answer: 2, exp: 'This picture shows a fresh Salad (زەڵاتە).' },
+        { emoji: '🥗', options: ['Soup', 'Dessert', 'Salad'], answer: 2, exp: 'This picture shows a Salad (زەڵاتە).' },
         { emoji: '✉️', options: ['Envelope', 'Newspaper', 'Magazine'], answer: 0, exp: 'This picture shows an Envelope (زەرفی نامە).' },
         { emoji: '🔋', options: ['Lightbulb', 'Battery', 'Plug'], answer: 1, exp: 'This picture shows a Battery (پاتری).' },
-        { emoji: '🧭', options: ['Thermometer', 'Clock', 'Compass'], answer: 2, exp: 'This picture shows a Compass (قیبلەنما / ئاڕاستەنما).' }
+        { emoji: '🧭', options: ['Thermometer', 'Clock', 'Compass'], answer: 2, exp: 'This picture shows a Compass (ئاڕاستەنما).' }
       ],
       level2: [
-        { emoji: '🔬', options: ['Microscope', 'Telescope', 'Stethoscope'], answer: 0, exp: 'A Microscope is used in labs to view tiny objects.' },
-        { emoji: '🌋', options: ['Earthquake', 'Volcano', 'Waterfall'], answer: 1, exp: 'This picture shows an erupting Volcano.' },
-        { emoji: '⚖️', options: ['Anchor', 'Trophy', 'Scale'], answer: 2, exp: 'A Scale measures weight and symbolizes justice.' },
-        { emoji: '🛰️', options: ['Satellite', 'Spacesuit', 'Asteroid'], answer: 0, exp: 'A Satellite orbits Earth for communication and research.' },
-        { emoji: '🏛️', options: ['Stadium', 'Museum', 'Factory'], answer: 1, exp: 'This classical building represents a Museum or historic monument.' },
+        { emoji: '🔬', options: ['Microscope', 'Telescope', 'Stethoscope'], answer: 0, exp: 'A Microscope is used in labs to inspect tiny objects.' },
+        { emoji: '🌋', options: ['Earthquake', 'Volcano', 'Waterfall'], answer: 1, exp: 'This picture shows a Volcano.' },
+        { emoji: '⚖️', options: ['Anchor', 'Trophy', 'Scale'], answer: 2, exp: 'A Scale measures weight and symbolizes balance.' },
+        { emoji: '🛰️', options: ['Satellite', 'Spacesuit', 'Asteroid'], answer: 0, exp: 'A Satellite orbits Earth for communication and data.' },
+        { emoji: '🏛️', options: ['Stadium', 'Museum', 'Factory'], answer: 1, exp: 'This classical building represents a Museum or monument.' },
         { emoji: '⚓', options: ['Compass', 'Propeller', 'Anchor'], answer: 2, exp: 'An Anchor holds a ship securely in place.' },
-        { emoji: '🔭', options: ['Telescope', 'Periscope', 'Projector'], answer: 0, exp: 'A Telescope is used to observe distant stars and planets.' },
-        { emoji: '🩺', options: ['Syringe', 'Stethoscope', 'Thermometer'], answer: 1, exp: 'Doctors use a Stethoscope to listen to heartbeats.' },
+        { emoji: '🔭', options: ['Telescope', 'Periscope', 'Projector'], answer: 0, exp: 'A Telescope observes distant celestial bodies.' },
+        { emoji: '🩺', options: ['Syringe', 'Stethoscope', 'Thermometer'], answer: 1, exp: 'A Stethoscope is used to listen to internal sounds.' },
         { emoji: '🧱', options: ['Concrete', 'Timber', 'Brick'], answer: 2, exp: 'This picture shows a Brick used in construction.' },
-        { emoji: '🧲', options: ['Magnet', 'Battery', 'Circuit'], answer: 0, exp: 'A Magnet attracts iron and other magnetic materials.' },
-        { emoji: '🎓', options: ['Scholarship', 'Graduation', 'Conference'], answer: 1, exp: 'A mortarboard cap represents Graduation.' },
+        { emoji: '🧲', options: ['Magnet', 'Battery', 'Circuit'], answer: 0, exp: 'A Magnet generates a magnetic field.' },
+        { emoji: '🎓', options: ['Scholarship', 'Graduation', 'Conference'], answer: 1, exp: 'A graduation cap represents Graduation.' },
         { emoji: '🌡️', options: ['Barometer', 'Speedometer', 'Thermometer'], answer: 2, exp: 'A Thermometer measures temperature.' },
-        { emoji: '🧯', options: ['Fire Extinguisher', 'Oxygen Tank', 'Water Pump'], answer: 0, exp: 'A Fire Extinguisher puts out small fires in emergencies.' },
-        { emoji: '🗺️', options: ['Atlas', 'Map', 'Blueprint'], answer: 1, exp: 'This picture shows a world Map.' },
-        { emoji: '🏆', options: ['Medal', 'Certificate', 'Trophy'], answer: 2, exp: 'A Trophy is awarded to the winner of a competition.' }
+        { emoji: '🧯', options: ['Fire Extinguisher', 'Oxygen Tank', 'Water Pump'], answer: 0, exp: 'A Fire Extinguisher controls small fires.' },
+        { emoji: '🗺️', options: ['Atlas', 'Map', 'Blueprint'], answer: 1, exp: 'This picture shows a Map.' },
+        { emoji: '🏆', options: ['Medal', 'Certificate', 'Trophy'], answer: 2, exp: 'A Trophy is awarded for winning a competition.' }
       ],
       level3: [
-        { emoji: '🧬', options: ['DNA Helix', 'Molecule', 'Chromosome'], answer: 0, exp: 'This double helix represents DNA, the carrier of genetic information.' },
-        { emoji: '⏳', options: ['Stopwatch', 'Hourglass', 'Sundial'], answer: 1, exp: 'An Hourglass measures the passage of time using sand.' },
-        { emoji: '🩺', options: ['Diagnosis', 'Prescription', 'Auscultation'], answer: 2, exp: 'Using a stethoscope to listen to internal body sounds is called Auscultation.' },
-        { emoji: '🏛️', options: ['Architecture', 'Sculpture', 'Archaeology'], answer: 0, exp: 'Classical columns symbolize Architecture.' },
-        { emoji: '⚙️', options: ['Lever', 'Gear', 'Pulley'], answer: 1, exp: 'A toothed wheel in machinery is called a Gear.' },
-        { emoji: '🧪', options: ['Beaker', 'Flask', 'Test Tube'], answer: 2, exp: 'A slender glass container used in chemistry is a Test Tube.' },
-        { emoji: '🌐', options: ['Globalization', 'Navigation', 'Cartography'], answer: 0, exp: 'A connected globe symbolizes Globalization and worldwide networks.' },
-        { emoji: '📜', options: ['Pamphlet', 'Manuscript', 'Editorial'], answer: 1, exp: 'An ancient rolled document is a Scroll or Manuscript.' },
-        { emoji: '🔋', options: ['Insulation', 'Conductivity', 'Voltage'], answer: 2, exp: 'A battery stores chemical energy to produce electrical Voltage.' },
-        { emoji: '🧩', options: ['Hypothesis', 'Contradiction', 'Fallacy'], answer: 0, exp: 'Fitting pieces together symbolizes forming a logical Hypothesis.' },
+        { emoji: '🧬', options: ['DNA Helix', 'Molecule', 'Chromosome'], answer: 0, exp: 'This double helix represents DNA genetic structure.' },
+        { emoji: '⏳', options: ['Stopwatch', 'Hourglass', 'Sundial'], answer: 1, exp: 'An Hourglass measures time with flowing sand.' },
+        { emoji: '🩺', options: ['Diagnosis', 'Prescription', 'Auscultation'], answer: 2, exp: 'Listening to internal body sounds with a stethoscope is Auscultation.' },
+        { emoji: '🏛️', options: ['Architecture', 'Sculpture', 'Archaeology'], answer: 0, exp: 'Classical pillars symbolize Architecture.' },
+        { emoji: '⚙️', options: ['Lever', 'Gear', 'Pulley'], answer: 1, exp: 'A toothed wheel in machinery is a Gear.' },
+        { emoji: '🧪', options: ['Beaker', 'Flask', 'Test Tube'], answer: 2, exp: 'A slender laboratory glass tube is a Test Tube.' },
+        { emoji: '🌐', options: ['Globalization', 'Navigation', 'Cartography'], answer: 0, exp: 'An interconnected globe symbolizes Globalization.' },
+        { emoji: '📜', options: ['Pamphlet', 'Manuscript', 'Editorial'], answer: 1, exp: 'A historical rolled document is a Scroll or Manuscript.' },
+        { emoji: '🔋', options: ['Insulation', 'Conductivity', 'Voltage'], answer: 2, exp: 'Electrical potential difference is measured in Voltage.' },
+        { emoji: '🧩', options: ['Hypothesis', 'Contradiction', 'Fallacy'], answer: 0, exp: 'Connecting clues to test an idea represents a Hypothesis.' },
         { emoji: '🌪️', options: ['Drought', 'Tornado', 'Avalanche'], answer: 1, exp: 'A violently rotating column of air is a Tornado.' },
-        { emoji: '🏺', options: ['Fossil', 'Relic', 'Amphora'], answer: 2, exp: 'An ancient two-handled storage jar is an Amphora.' },
-        { emoji: '📡', options: ['Telecommunication', 'Encryption', 'Automation'], answer: 0, exp: 'A parabolic dish transmits signals for Telecommunication.' },
-        { emoji: '⚖️', options: ['Bias', 'Equilibrium', 'Monopoly'], answer: 1, exp: 'Balanced scales represent Equilibrium (a state of balance).' },
-        { emoji: '🔬', options: ['Astronomy', 'Geology', 'Microbiology'], answer: 2, exp: 'Examining microscopic organisms is the field of Microbiology.' }
+        { emoji: '🏺', options: ['Fossil', 'Relic', 'Amphora'], answer: 2, exp: 'An ancient two-handled jar is an Amphora.' },
+        { emoji: '📡', options: ['Telecommunication', 'Encryption', 'Automation'], answer: 0, exp: 'A signal dish represents Telecommunication.' },
+        { emoji: '⚖️', options: ['Bias', 'Equilibrium', 'Monopoly'], answer: 1, exp: 'Balanced scales represent Equilibrium (state of balance).' },
+        { emoji: '🔬', options: ['Astronomy', 'Geology', 'Microbiology'], answer: 2, exp: 'Studying microscopic life is Microbiology.' }
       ],
       level4: [
-        { emoji: '⚖️', options: ['Jurisprudence', 'Oligarchy', 'Autocracy'], answer: 0, exp: 'The scales of justice symbolize Jurisprudence (the theory and philosophy of law).' },
-        { emoji: '🧬', options: ['Photosynthesis', 'Epigenetics', 'Metabolism'], answer: 1, exp: 'DNA structure links directly to genetics and Epigenetics.' },
-        { emoji: '🎭', options: ['Monologue', 'Eulogy', 'Dichotomy'], answer: 2, exp: 'Two contrasting faces symbolize a Dichotomy (a division into two opposing aspects).' },
-        { emoji: '🏛️', options: ['Sovereignty', 'Bureaucracy', 'Anarchy'], answer: 0, exp: 'A state institution building symbolizes national Sovereignty.' },
-        { emoji: '🔭', options: ['Meteorology', 'Cosmology', 'Cartography'], answer: 1, exp: 'Observing the deep universe belongs to Cosmology.' },
-        { emoji: '⏳', options: ['Perpetuity', 'Synchrony', 'Ephemerality'], answer: 2, exp: 'Sand slipping through an hourglass symbolizes Ephemerality (short-lived nature).' },
-        { emoji: '🧭', options: ['Pragmatism', 'Dogmatism', 'Nihilism'], answer: 0, exp: 'A navigational compass metaphorically represents practical direction and Pragmatism.' },
-        { emoji: '🔗', options: ['Isolation', 'Interdependence', 'Redundancy'], answer: 1, exp: 'Interlocking links represent mutual Interdependence.' },
-        { emoji: '🌋', options: ['Erosion', 'Sedimentation', 'Volcanology'], answer: 2, exp: 'The scientific study of volcanoes and magma is Volcanology.' },
+        { emoji: '⚖️', options: ['Jurisprudence', 'Oligarchy', 'Autocracy'], answer: 0, exp: 'Scales of justice symbolize Jurisprudence (philosophy of law).' },
+        { emoji: '🧬', options: ['Photosynthesis', 'Epigenetics', 'Metabolism'], answer: 1, exp: 'Gene regulation above DNA sequence relates to Epigenetics.' },
+        { emoji: '🎭', options: ['Monologue', 'Eulogy', 'Dichotomy'], answer: 2, exp: 'Two opposing masks represent a Dichotomy.' },
+        { emoji: '🏛️', options: ['Sovereignty', 'Bureaucracy', 'Anarchy'], answer: 0, exp: 'Supreme governing authority is Sovereignty.' },
+        { emoji: '🔭', options: ['Meteorology', 'Cosmology', 'Cartography'], answer: 1, exp: 'The study of the origin and structure of the universe is Cosmology.' },
+        { emoji: '⏳', options: ['Perpetuity', 'Synchrony', 'Ephemerality'], answer: 2, exp: 'Passing sand symbolizes Ephemerality (short-lived nature).' },
+        { emoji: '🧭', options: ['Pragmatism', 'Dogmatism', 'Nihilism'], answer: 0, exp: 'Practical navigation symbolizes Pragmatism.' },
+        { emoji: '🔗', options: ['Isolation', 'Interdependence', 'Redundancy'], answer: 1, exp: 'Connected links represent mutual Interdependence.' },
+        { emoji: '🌋', options: ['Erosion', 'Sedimentation', 'Volcanology'], answer: 2, exp: 'The scientific study of volcanoes is Volcanology.' },
         { emoji: '📜', options: ['Constitution', 'Memorandum', 'Bibliography'], answer: 0, exp: 'A foundational governing charter is a Constitution.' },
-        { emoji: '🧠', options: ['Amnesia', 'Cognition', 'Reflex'], answer: 1, exp: 'The brain represents human Cognition (mental processes of acquiring knowledge).' },
-        { emoji: '🌐', options: ['Provincialism', 'Segregation', 'Cosmopolitanism'], answer: 2, exp: 'A global outlook embracing all humanity is Cosmopolitanism.' },
-        { emoji: '⚗️', options: ['Catalysis', 'Combustion', 'Distillation'], answer: 0, exp: 'Chemical apparatus symbolizes Catalysis and reaction processes.' },
+        { emoji: '🧠', options: ['Amnesia', 'Cognition', 'Reflex'], answer: 1, exp: 'Mental processes of knowing and reasoning are Cognition.' },
+        { emoji: '🌐', options: ['Provincialism', 'Segregation', 'Cosmopolitanism'], answer: 2, exp: 'A global worldview embracing all humanity is Cosmopolitanism.' },
+        { emoji: '⚗️', options: ['Catalysis', 'Combustion', 'Distillation'], answer: 0, exp: 'Chemical reaction apparatus relates to Catalysis.' },
         { emoji: '🛡️', options: ['Vulnerability', 'Mitigation', 'Provocation'], answer: 1, exp: 'A shield symbolizes protection and risk Mitigation.' },
-        { emoji: '🏛️', options: ['Plagiarism', 'Censorship', 'Academia'], answer: 2, exp: 'Classical pillars traditionally symbolize higher learning and Academia.' }
+        { emoji: '🏛️', options: ['Plagiarism', 'Censorship', 'Academia'], answer: 2, exp: 'Classical pillars symbolize higher learning and Academia.' }
       ]
     };
 
@@ -1070,7 +1055,7 @@
         document.getElementById('level-subtitle').textContent = 'You have 1.5 minutes to make as many words as you can from 18 randomized letters (3-7 letters long).';
         levelCountLabel = '1.5 Min Challenge';
       } else if (gameId === 'picturespin') {
-        document.getElementById('level-subtitle').textContent = 'Every level contains 15 randomized spin questions—spin to reveal a picture and choose the right English name from 3 options.';
+        document.getElementById('level-subtitle').textContent = 'Every level contains 15 randomized spin questions—spin to reveal a picture and pick its name from 3 choices.';
         levelCountLabel = '15 Spin Questions';
       } else {
         document.getElementById('level-subtitle').textContent = 'Every level contains 10 randomized questions followed by instant grading and mistake explanations.';
@@ -1131,7 +1116,6 @@
       if (gameId === 'wordbuilder') {
         state.wbTimeLeft = 90;
         const rawWB = WORD_BUILDER_BANK[levelId];
-        // Shuffle the 18 letters each time the player enters!
         state.wbLettersData = {
           letters: shuffleArray(rawWB.letters),
           validWords: rawWB.validWords
@@ -1150,7 +1134,6 @@
         document.getElementById('progress-bar-track').classList.remove('hidden');
       }
 
-      // Randomize questions and options every time a game starts!
       if (gameId === 'vocabulary') {
         state.questions = shuffleArray(VOCAB_BANK[levelId]).map(item => shuffleOptions(item));
       } else if (gameId === 'grammar') {
@@ -1158,7 +1141,6 @@
       } else if (gameId === 'spelling') {
         state.questions = shuffleArray(SPELLING_BANK[levelId]).map(item => ({ ...item }));
       } else if (gameId === 'reading') {
-        // Shuffle the order of the 2 stories, and shuffle the questions inside each story
         const shuffledPassages = shuffleArray(READING_BANK[levelId]);
         const flat = [];
         shuffledPassages.forEach((p, pIdx) => {
@@ -1197,7 +1179,6 @@
       startLevel(state.currentGameId, state.currentLevelId);
     }
 
-    // ==================== WORD BUILDER ENGINE ====================
     function startWordBuilderTimer() {
       if (state.wbTimer) clearInterval(state.wbTimer);
       document.getElementById('time-left').textContent = state.wbTimeLeft;
@@ -1409,7 +1390,6 @@
       navigateTo('results');
     }
 
-    // ==================== STANDARD & PICTURE SPIN QUESTION RENDERER ====================
     function renderCurrentQuestion() {
       state.answeredCurrent = false;
       state.scrambleSelected = [];
@@ -1434,29 +1414,23 @@
               Spin the Wheel & Name the Picture
             </span>
 
-            <!-- Spin Wheel Assembly -->
             <div class="relative w-52 h-52 sm:w-60 sm:h-60 mx-auto mb-6 flex items-center justify-center">
-              <!-- Top Gold Pointer -->
               <div class="absolute -top-3 z-20 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-red-600 drop-shadow-md"></div>
 
-              <!-- Rotating Outer Wheel -->
               <div 
                 id="spin-wheel-disc"
                 style="transform: rotate(${state.spinWheelAngle}deg);"
                 class="wheel-ring w-full h-full rounded-full border-8 border-auis-gold shadow-2xl flex items-center justify-center relative"
               >
-                <!-- Decorative Spokes -->
                 <div class="absolute inset-0 rounded-full border-4 border-white/20"></div>
               </div>
 
-              <!-- Center Picture Window -->
               <div class="absolute inset-0 m-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white border-4 border-auis-blue shadow-xl flex items-center justify-center z-10 overflow-hidden">
                 <span id="spin-mystery-icon" class="text-4xl sm:text-5xl font-black text-auis-gold select-none">?</span>
                 <span id="spin-revealed-emoji" class="hidden text-6xl sm:text-7xl select-none">${qData.emoji}</span>
               </div>
             </div>
 
-            <!-- Spin Trigger Button -->
             <div id="spin-action-area" class="mb-6">
               <button 
                 id="spin-trigger-btn"
@@ -1471,7 +1445,6 @@
               <p class="text-xs text-slate-400 mt-2">Click Spin to reveal the picture and unlock the 3 choices!</p>
             </div>
 
-            <!-- 3 Multiple Choice Options (Hidden until wheel stops) -->
             <div id="spin-choices-area" class="hidden animate-fade-in">
               <h3 class="font-serif text-xl sm:text-2xl font-bold text-auis-blue mb-4">
                 What is the English name of this picture?
@@ -1697,7 +1670,6 @@
       }
     }
 
-    // ==================== PICTURE SPIN ACTION ====================
     function triggerPictureSpin() {
       if (state.spinIsSpinning || state.spinHasSpun) return;
       state.spinIsSpinning = true;
@@ -1713,14 +1685,12 @@
         btn.innerHTML = `<span>Spinning...</span>`;
       }
 
-      // Rotate several full turns + random angle
       const extraSpin = 1080 + Math.floor(Math.random() * 360);
       state.spinWheelAngle += extraSpin;
       if (wheel) {
         wheel.style.transform = `rotate(${state.spinWheelAngle}deg)`;
       }
 
-      // Flash spinning "?" effect
       let flashCount = 0;
       const flashInterval = setInterval(() => {
         flashCount++;
@@ -1745,7 +1715,7 @@
 
         const choicesArea = document.getElementById('spin-choices-area');
         if (choicesArea) choicesArea.classList.remove('hidden');
-      }, 2350);
+      }, 2250);
     }
 
     function submitMultipleChoice(selectedIdx) {
@@ -1938,4 +1908,109 @@
       if (isCorrect) {
         banner.classList.add('bg-emerald-50', 'border-emerald-400');
         icon.classList.add('bg-emerald-600', 'text-white');
-        icon.
+        icon.textContent = '✓';
+        title.className = 'font-serif font-bold text-base sm:text-lg text-emerald-900';
+        title.textContent = 'Excellent! Correct Answer.';
+        text.className = 'text-sm mt-0.5 text-emerald-800';
+        text.textContent = explanationText;
+      } else {
+        banner.classList.add('bg-red-50', 'border-red-400');
+        icon.classList.add('bg-red-600', 'text-white');
+        icon.textContent = '✕';
+        title.className = 'font-serif font-bold text-base sm:text-lg text-red-900';
+        title.textContent = `Not quite — Correct Answer: ${correctAnswerText}`;
+        text.className = 'text-sm mt-0.5 text-red-800';
+        text.textContent = explanationText;
+      }
+
+      nextLabel.textContent = (state.currentIndex === state.questions.length - 1) 
+        ? 'See Final Results' 
+        : 'Next Question';
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        showResultsScreen();
+      }
+    }
+
+    function showResultsScreen() {
+      const total = state.questions.length;
+      const score = state.score;
+      const percent = Math.round((score / total) * 100);
+      const game = GAMES.find(g => g.id === state.currentGameId);
+      const level = LEVELS.find(l => l.id === state.currentLevelId);
+
+      document.getElementById('res-badge').textContent = `${game.title} • ${level.name}`;
+      document.getElementById('res-score').textContent = `${score}/${total}`;
+      document.getElementById('res-percent').textContent = `${percent}% Score`;
+
+      let heading = 'Keep Practicing!';
+      let sub = 'Review your mistakes below—every error is a stepping stone to fluency.';
+      if (score === total) {
+        heading = 'Outstanding! Perfect Score!';
+        sub = 'You mastered every single question in this level. Ready for the next challenge?';
+      } else if (percent >= 80) {
+        heading = 'Impressive Work!';
+        sub = 'You have a strong command of this level. Check any minor corrections below.';
+      } else if (percent >= 50) {
+        heading = 'Good Progress!';
+        sub = 'Solid effort! Study the corrections below to boost your score even higher.';
+      }
+
+      document.getElementById('res-heading').textContent = heading;
+      document.getElementById('res-sub').textContent = sub;
+
+      document.getElementById('res-counts').innerHTML = `
+        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">✓ ${score} Correct</span>
+        <span class="px-3 py-1 rounded-full bg-red-100 text-red-800">✕ ${total - score} Incorrect</span>
+      `;
+
+      document.getElementById('review-section-title').textContent = 'Answer Review & Corrections';
+      document.getElementById('review-section-sub').textContent = 'Review all questions below to learn from any mistakes.';
+
+      const reviewList = document.getElementById('review-list');
+      reviewList.innerHTML = state.userHistory.map((item, i) => `
+        <div class="p-4 sm:p-5 rounded-2xl border-2 ${item.isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-red-200 bg-red-50/40'}">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg ${item.isCorrect ? 'bg-emerald-600' : 'bg-red-600'} text-white font-bold text-xs flex items-center justify-center shrink-0">
+                ${i + 1}
+              </span>
+              <h4 class="font-serif font-bold text-slate-900 text-sm sm:text-base">${item.prompt}</h4>
+            </div>
+            <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+              ${item.isCorrect ? 'Correct' : 'Needs Correction'}
+            </span>
+          </div>
+
+          <div class="ml-9 space-y-1.5 text-sm">
+            <div>
+              <span class="font-bold text-slate-500">Your Answer:</span>
+              <span class="font-bold ${item.isCorrect ? 'text-emerald-700' : 'text-red-700 line-through'}">
+                ${item.userAnswer}
+              </span>
+            </div>
+
+            ${!item.isCorrect ? `
+              <div>
+                <span class="font-bold text-slate-500">Correct Answer:</span>
+                <span class="font-bold text-emerald-700">${item.correctAnswer}</span>
+              </div>
+            ` : ''}
+
+            <p class="text-xs sm:text-sm text-slate-600 bg-white/80 p-2.5 rounded-xl border border-slate-200/70 mt-2">
+              <span class="font-bold text-auis-blue">Explanation:</span> ${item.explanation}
+            </p>
+          </div>
+        </div>
+      `).join('');
+
+      navigateTo('results');
+    }
+  </script>
+</body>
+</html>
