@@ -48,7 +48,6 @@
       font-weight: 700;
     }
 
-    /* Smooth Entrance Transitions for Welcome Page Elements */
     @keyframes slideUpFade {
       0% {
         opacity: 0;
@@ -61,12 +60,8 @@
     }
 
     @keyframes slowZoomBg {
-      0% {
-        transform: scale(1);
-      }
-      100% {
-        transform: scale(1.07);
-      }
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
     }
 
     @keyframes fadeIn {
@@ -79,28 +74,33 @@
       50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
     }
 
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      75% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     .animate-fade-in {
       animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Staggered Transitions for Welcome Screen */
     .welcome-item-1 {
       opacity: 0;
       animation: slideUpFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
       transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
-    .welcome-item-1:hover {
-      transform: translateY(-4px) scale(1.02);
-    }
+    .welcome-item-1:hover { transform: translateY(-4px) scale(1.02); }
 
     .welcome-item-2 {
       opacity: 0;
       animation: slideUpFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
       transition: transform 0.4s ease, letter-spacing 0.4s ease;
     }
-    .welcome-item-2:hover {
-      letter-spacing: 0.02em;
-    }
+    .welcome-item-2:hover { letter-spacing: 0.02em; }
 
     .welcome-item-3 {
       opacity: 0;
@@ -120,7 +120,6 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Welcome Screen Background Image + Faint Overlay */
     .welcome-bg-image {
       background-image: url('https://archive.auis.edu.krd/sites/default/files/AUIS-at-sunset-header.png');
       background-size: cover;
@@ -133,24 +132,28 @@
       background: linear-gradient(135deg, rgba(5, 19, 41, 0.65) 0%, rgba(2, 10, 23, 0.75) 100%);
     }
 
-    /* Dark Blue Gradient for Results Banner */
     .auis-hero-bg {
       background: radial-gradient(circle at 20% 20%, #0C244A 0%, #051329 55%, #020A17 100%);
     }
 
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Spin Wheel Styling */
+    .wheel-ring {
+      background: conic-gradient(
+        #051329 0deg 45deg,
+        #D4AF37 45deg 90deg,
+        #0C244A 90deg 135deg,
+        #F4B41A 135deg 180deg,
+        #051329 180deg 225deg,
+        #D4AF37 225deg 270deg,
+        #0C244A 270deg 315deg,
+        #F4B41A 315deg 360deg
+      );
+      transition: transform 2.3s cubic-bezier(0.15, 0.85, 0.2, 1);
     }
   </style>
 </head>
@@ -158,17 +161,12 @@
 
   <!-- ==================== 1. WELCOME SPLASH SCREEN ==================== -->
   <section id="welcome-screen" class="bg-auis-blue min-h-screen flex flex-col items-center justify-center text-white relative overflow-hidden">
-    <!-- Large Faint AUIS Sunset Image Behind Dark Blue Overlay -->
     <div class="welcome-bg-image absolute inset-0 w-full h-full pointer-events-none"></div>
-    
-    <!-- Transparent Dark Blue Overlay -->
     <div class="welcome-hero-overlay absolute inset-0 w-full h-full flex flex-col items-center justify-center px-4 py-10">
-      
       <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full border border-auis-gold/20 pointer-events-none"></div>
       <div class="absolute -bottom-32 -right-32 w-[28rem] h-[28rem] rounded-full border-2 border-auis-gold/15 pointer-events-none"></div>
 
       <div class="max-w-3xl w-full text-center z-10 flex flex-col items-center">
-        <!-- Logo Box with Transition -->
         <div class="welcome-item-1 bg-white/95 backdrop-blur-md px-6 py-4 sm:px-10 sm:py-5 rounded-2xl shadow-2xl border-2 border-auis-gold mb-10 inline-flex items-center justify-center max-w-full cursor-default">
           <img 
             src="https://www.aaicu.org/wp-content/uploads/2024/11/AUIS-trilingual-logo-2-1024x103.png" 
@@ -181,18 +179,15 @@
           </div>
         </div>
 
-        <!-- Welcome Title with Transition -->
         <h1 class="welcome-item-2 font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-5 drop-shadow-lg">
           Welcome
         </h1>
 
-        <!-- Slogan with Transition -->
         <div class="welcome-item-3 heading-font text-auis-goldBright font-serif text-xl sm:text-2xl md:text-3xl font-bold tracking-wide leading-snug mb-10 drop-shadow">
           <div class="transition-transform duration-300 hover:scale-105">Learn Today</div>
           <div class="transition-transform duration-300 hover:scale-105">Lead Tomorrow</div>
         </div>
 
-        <!-- Start Button with Transition -->
         <button 
           onclick="navigateTo('menu')" 
           class="welcome-item-4 group relative inline-flex items-center justify-center bg-gradient-to-r from-auis-gold to-auis-goldBright hover:from-auis-goldBright hover:to-auis-gold text-auis-navy font-black text-lg sm:text-xl px-12 py-4 rounded-2xl shadow-xl transform hover:-translate-y-1.5 hover:scale-105 active:scale-95 cursor-pointer"
@@ -200,7 +195,6 @@
           <span>Start</span>
         </button>
 
-        <!-- Developer Credit with Transition -->
         <p class="welcome-item-5 mt-12 text-xs sm:text-sm text-slate-200 font-normal tracking-wide drop-shadow hover:text-auis-goldBright">
           Developed : Muhammad Bradosti
         </p>
@@ -277,7 +271,7 @@
 
     <div class="mb-4">
       <h3 class="font-serif text-xl sm:text-2xl font-bold text-auis-blue">Select Difficulty Level</h3>
-      <p id="level-subtitle" class="text-slate-600 text-sm">Every level contains 10 questions followed by instant grading and mistake explanations.</p>
+      <p id="level-subtitle" class="text-slate-600 text-sm">Every level contains 10 randomized questions followed by instant grading and mistake explanations.</p>
     </div>
 
     <div id="levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -293,7 +287,7 @@
           <span id="play-level-badge" class="px-3 py-1 rounded-lg bg-auis-goldLight text-auis-blue border border-auis-gold text-xs font-bold">Level</span>
         </div>
         <div class="flex items-center gap-4 text-sm font-bold">
-          <span id="q-counter-text" class="text-slate-600">Question <span id="q-current" class="text-auis-blue text-base">1</span> / 10</span>
+          <span id="q-counter-text" class="text-slate-600">Question <span id="q-current" class="text-auis-blue text-base">1</span> / <span id="q-total">10</span></span>
           <span id="timer-display-box" class="hidden px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
             ⏳ Time: <span id="time-left">90</span>s
           </span>
@@ -344,7 +338,7 @@
       <p id="res-sub" class="text-slate-200 text-sm sm:text-base mb-6">Here is your performance summary and full answer review.</p>
 
       <div class="inline-flex flex-col items-center justify-center w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white text-auis-blue border-4 border-auis-gold shadow-xl mb-6">
-        <span id="res-score" class="text-4xl sm:text-5xl font-black">0/10</span>
+        <span id="res-score" class="text-3xl sm:text-4xl font-black">0/10</span>
         <span id="res-percent" class="text-xs sm:text-sm font-bold text-auis-gold uppercase tracking-wider mt-1">0% Score</span>
       </div>
 
@@ -378,6 +372,28 @@
 
   <!-- ==================== GAME DATA & ENGINE ==================== -->
   <script>
+    // Fisher-Yates Shuffle Helper for Randomizing Questions & Options Every Time
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Helper to shuffle multiple-choice options while preserving the right answer index
+    function shuffleOptions(item) {
+      const correctText = item.options[item.answer];
+      const shuffledOpts = shuffleArray(item.options);
+      const newAnswerIdx = shuffledOpts.indexOf(correctText);
+      return {
+        ...item,
+        options: shuffledOpts,
+        answer: newAnswerIdx
+      };
+    }
+
     const GAMES = [
       {
         id: 'vocabulary',
@@ -432,6 +448,15 @@
         icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                </svg>`
+      },
+      {
+        id: 'picturespin',
+        title: 'Picture Spin Wheel',
+        shortDesc: 'Spin the wheel to reveal a picture, then pick its exact English name from 3 choices (15 questions).',
+        badge: 'Visual Spin • 15 Qs',
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+               </svg>`
       }
     ];
 
@@ -442,6 +467,95 @@
       { id: 'level3', name: 'Level 3', tag: 'Upper-Intermediate', desc: 'Complex grammar structures, nuanced meanings, and analytical reading passages.' },
       { id: 'level4', name: 'Level 4', tag: 'Advanced AUIS', desc: 'University-level academic English, subtle syntax, and advanced comprehension.' }
     ];
+
+    // ==================== GAME 7: PICTURE SPIN WHEEL BANK (15 QUESTIONS PER LEVEL) ====================
+    const PICTURE_SPIN_BANK = {
+      foundation: [
+        { emoji: '📕', options: ['Book', 'Desk', 'Chair'], answer: 0, exp: 'This picture shows a Book (کتێب).' },
+        { emoji: '🍎', options: ['Banana', 'Apple', 'Orange'], answer: 1, exp: 'This picture shows a red Apple (سێو).' },
+        { emoji: '🚗', options: ['Bus', 'Bicycle', 'Car'], answer: 2, exp: 'This picture shows a Car (ئۆتۆمبێل).' },
+        { emoji: '🏠', options: ['House', 'Hospital', 'Market'], answer: 0, exp: 'This picture shows a House (خانوو).' },
+        { emoji: '🐶', options: ['Cat', 'Dog', 'Bird'], answer: 1, exp: 'This picture shows a Dog (سەگ).' },
+        { emoji: '☀️', options: ['Moon', 'Cloud', 'Sun'], answer: 2, exp: 'This picture shows the Sun (خۆر).' },
+        { emoji: '✏️', options: ['Pencil', 'Eraser', 'Ruler'], answer: 0, exp: 'This picture shows a Pencil (پێنووس).' },
+        { emoji: '⌚', options: ['Phone', 'Watch', 'Camera'], answer: 1, exp: 'This picture shows a Watch (کاتژمێری دەستی).' },
+        { emoji: '👟', options: ['Hat', 'Shirt', 'Shoe'], answer: 2, exp: 'This picture shows a Shoe (پێڵاو).' },
+        { emoji: '🔑', options: ['Key', 'Door', 'Window'], answer: 0, exp: 'This picture shows a Key (کلیل).' },
+        { emoji: '🌳', options: ['Flower', 'Tree', 'Grass'], answer: 1, exp: 'This picture shows a Tree (دار).' },
+        { emoji: '💧', options: ['Fire', 'Milk', 'Water'], answer: 2, exp: 'This picture shows a drop of Water (ئاو).' },
+        { emoji: '🍞', options: ['Bread', 'Cheese', 'Egg'], answer: 0, exp: 'This picture shows Bread (نان).' },
+        { emoji: '🎒', options: ['Suitcase', 'Backpack', 'Wallet'], answer: 1, exp: 'This picture shows a Backpack (جانتای پشت).' },
+        { emoji: '🌙', options: ['Star', 'Rainbow', 'Moon'], answer: 2, exp: 'This picture shows the Moon (مانگ).' }
+      ],
+      level1: [
+        { emoji: '✈️', options: ['Airplane', 'Helicopter', 'Submarine'], answer: 0, exp: 'This picture shows an Airplane (فڕۆکە).' },
+        { emoji: '🏥', options: ['University', 'Hospital', 'Library'], answer: 1, exp: 'This picture shows a Hospital (نەخۆشخانە).' },
+        { emoji: '📷', options: ['Television', 'Printer', 'Camera'], answer: 2, exp: 'This picture shows a Camera (کامێرا).' },
+        { emoji: '☂️', options: ['Umbrella', 'Raincoat', 'Blanket'], answer: 0, exp: 'This picture shows an Umbrella (چەتر).' },
+        { emoji: '🚲', options: ['Motorcycle', 'Bicycle', 'Scooter'], answer: 1, exp: 'This picture shows a Bicycle (پاسکیل).' },
+        { emoji: '🌉', options: ['Tunnel', 'Highway', 'Bridge'], answer: 2, exp: 'This picture shows a Bridge (پرد).' },
+        { emoji: '🎸', options: ['Guitar', 'Violin', 'Piano'], answer: 0, exp: 'This picture shows a Guitar (گیتار).' },
+        { emoji: '🏔️', options: ['Desert', 'Mountain', 'Island'], answer: 1, exp: 'This picture shows a Mountain (چیا).' },
+        { emoji: '📅', options: ['Notebook', 'Envelope', 'Calendar'], answer: 2, exp: 'This picture shows a Calendar (ڕۆژژمێر).' },
+        { emoji: '🕶️', options: ['Sunglasses', 'Binoculars', 'Helmet'], answer: 0, exp: 'This picture shows Sunglasses (چاویلکەی هەتاو).' },
+        { emoji: '🚂', options: ['Truck', 'Train', 'Tractor'], answer: 1, exp: 'This picture shows a Train (شەمەندەفەر).' },
+        { emoji: '🥗', options: ['Soup', 'Dessert', 'Salad'], answer: 2, exp: 'This picture shows a fresh Salad (زەڵاتە).' },
+        { emoji: '✉️', options: ['Envelope', 'Newspaper', 'Magazine'], answer: 0, exp: 'This picture shows an Envelope (زەرفی نامە).' },
+        { emoji: '🔋', options: ['Lightbulb', 'Battery', 'Plug'], answer: 1, exp: 'This picture shows a Battery (پاتری).' },
+        { emoji: '🧭', options: ['Thermometer', 'Clock', 'Compass'], answer: 2, exp: 'This picture shows a Compass (قیبلەنما / ئاڕاستەنما).' }
+      ],
+      level2: [
+        { emoji: '🔬', options: ['Microscope', 'Telescope', 'Stethoscope'], answer: 0, exp: 'A Microscope is used in labs to view tiny objects.' },
+        { emoji: '🌋', options: ['Earthquake', 'Volcano', 'Waterfall'], answer: 1, exp: 'This picture shows an erupting Volcano.' },
+        { emoji: '⚖️', options: ['Anchor', 'Trophy', 'Scale'], answer: 2, exp: 'A Scale measures weight and symbolizes justice.' },
+        { emoji: '🛰️', options: ['Satellite', 'Spacesuit', 'Asteroid'], answer: 0, exp: 'A Satellite orbits Earth for communication and research.' },
+        { emoji: '🏛️', options: ['Stadium', 'Museum', 'Factory'], answer: 1, exp: 'This classical building represents a Museum or historic monument.' },
+        { emoji: '⚓', options: ['Compass', 'Propeller', 'Anchor'], answer: 2, exp: 'An Anchor holds a ship securely in place.' },
+        { emoji: '🔭', options: ['Telescope', 'Periscope', 'Projector'], answer: 0, exp: 'A Telescope is used to observe distant stars and planets.' },
+        { emoji: '🩺', options: ['Syringe', 'Stethoscope', 'Thermometer'], answer: 1, exp: 'Doctors use a Stethoscope to listen to heartbeats.' },
+        { emoji: '🧱', options: ['Concrete', 'Timber', 'Brick'], answer: 2, exp: 'This picture shows a Brick used in construction.' },
+        { emoji: '🧲', options: ['Magnet', 'Battery', 'Circuit'], answer: 0, exp: 'A Magnet attracts iron and other magnetic materials.' },
+        { emoji: '🎓', options: ['Scholarship', 'Graduation', 'Conference'], answer: 1, exp: 'A mortarboard cap represents Graduation.' },
+        { emoji: '🌡️', options: ['Barometer', 'Speedometer', 'Thermometer'], answer: 2, exp: 'A Thermometer measures temperature.' },
+        { emoji: '🧯', options: ['Fire Extinguisher', 'Oxygen Tank', 'Water Pump'], answer: 0, exp: 'A Fire Extinguisher puts out small fires in emergencies.' },
+        { emoji: '🗺️', options: ['Atlas', 'Map', 'Blueprint'], answer: 1, exp: 'This picture shows a world Map.' },
+        { emoji: '🏆', options: ['Medal', 'Certificate', 'Trophy'], answer: 2, exp: 'A Trophy is awarded to the winner of a competition.' }
+      ],
+      level3: [
+        { emoji: '🧬', options: ['DNA Helix', 'Molecule', 'Chromosome'], answer: 0, exp: 'This double helix represents DNA, the carrier of genetic information.' },
+        { emoji: '⏳', options: ['Stopwatch', 'Hourglass', 'Sundial'], answer: 1, exp: 'An Hourglass measures the passage of time using sand.' },
+        { emoji: '🩺', options: ['Diagnosis', 'Prescription', 'Auscultation'], answer: 2, exp: 'Using a stethoscope to listen to internal body sounds is called Auscultation.' },
+        { emoji: '🏛️', options: ['Architecture', 'Sculpture', 'Archaeology'], answer: 0, exp: 'Classical columns symbolize Architecture.' },
+        { emoji: '⚙️', options: ['Lever', 'Gear', 'Pulley'], answer: 1, exp: 'A toothed wheel in machinery is called a Gear.' },
+        { emoji: '🧪', options: ['Beaker', 'Flask', 'Test Tube'], answer: 2, exp: 'A slender glass container used in chemistry is a Test Tube.' },
+        { emoji: '🌐', options: ['Globalization', 'Navigation', 'Cartography'], answer: 0, exp: 'A connected globe symbolizes Globalization and worldwide networks.' },
+        { emoji: '📜', options: ['Pamphlet', 'Manuscript', 'Editorial'], answer: 1, exp: 'An ancient rolled document is a Scroll or Manuscript.' },
+        { emoji: '🔋', options: ['Insulation', 'Conductivity', 'Voltage'], answer: 2, exp: 'A battery stores chemical energy to produce electrical Voltage.' },
+        { emoji: '🧩', options: ['Hypothesis', 'Contradiction', 'Fallacy'], answer: 0, exp: 'Fitting pieces together symbolizes forming a logical Hypothesis.' },
+        { emoji: '🌪️', options: ['Drought', 'Tornado', 'Avalanche'], answer: 1, exp: 'A violently rotating column of air is a Tornado.' },
+        { emoji: '🏺', options: ['Fossil', 'Relic', 'Amphora'], answer: 2, exp: 'An ancient two-handled storage jar is an Amphora.' },
+        { emoji: '📡', options: ['Telecommunication', 'Encryption', 'Automation'], answer: 0, exp: 'A parabolic dish transmits signals for Telecommunication.' },
+        { emoji: '⚖️', options: ['Bias', 'Equilibrium', 'Monopoly'], answer: 1, exp: 'Balanced scales represent Equilibrium (a state of balance).' },
+        { emoji: '🔬', options: ['Astronomy', 'Geology', 'Microbiology'], answer: 2, exp: 'Examining microscopic organisms is the field of Microbiology.' }
+      ],
+      level4: [
+        { emoji: '⚖️', options: ['Jurisprudence', 'Oligarchy', 'Autocracy'], answer: 0, exp: 'The scales of justice symbolize Jurisprudence (the theory and philosophy of law).' },
+        { emoji: '🧬', options: ['Photosynthesis', 'Epigenetics', 'Metabolism'], answer: 1, exp: 'DNA structure links directly to genetics and Epigenetics.' },
+        { emoji: '🎭', options: ['Monologue', 'Eulogy', 'Dichotomy'], answer: 2, exp: 'Two contrasting faces symbolize a Dichotomy (a division into two opposing aspects).' },
+        { emoji: '🏛️', options: ['Sovereignty', 'Bureaucracy', 'Anarchy'], answer: 0, exp: 'A state institution building symbolizes national Sovereignty.' },
+        { emoji: '🔭', options: ['Meteorology', 'Cosmology', 'Cartography'], answer: 1, exp: 'Observing the deep universe belongs to Cosmology.' },
+        { emoji: '⏳', options: ['Perpetuity', 'Synchrony', 'Ephemerality'], answer: 2, exp: 'Sand slipping through an hourglass symbolizes Ephemerality (short-lived nature).' },
+        { emoji: '🧭', options: ['Pragmatism', 'Dogmatism', 'Nihilism'], answer: 0, exp: 'A navigational compass metaphorically represents practical direction and Pragmatism.' },
+        { emoji: '🔗', options: ['Isolation', 'Interdependence', 'Redundancy'], answer: 1, exp: 'Interlocking links represent mutual Interdependence.' },
+        { emoji: '🌋', options: ['Erosion', 'Sedimentation', 'Volcanology'], answer: 2, exp: 'The scientific study of volcanoes and magma is Volcanology.' },
+        { emoji: '📜', options: ['Constitution', 'Memorandum', 'Bibliography'], answer: 0, exp: 'A foundational governing charter is a Constitution.' },
+        { emoji: '🧠', options: ['Amnesia', 'Cognition', 'Reflex'], answer: 1, exp: 'The brain represents human Cognition (mental processes of acquiring knowledge).' },
+        { emoji: '🌐', options: ['Provincialism', 'Segregation', 'Cosmopolitanism'], answer: 2, exp: 'A global outlook embracing all humanity is Cosmopolitanism.' },
+        { emoji: '⚗️', options: ['Catalysis', 'Combustion', 'Distillation'], answer: 0, exp: 'Chemical apparatus symbolizes Catalysis and reaction processes.' },
+        { emoji: '🛡️', options: ['Vulnerability', 'Mitigation', 'Provocation'], answer: 1, exp: 'A shield symbolizes protection and risk Mitigation.' },
+        { emoji: '🏛️', options: ['Plagiarism', 'Censorship', 'Academia'], answer: 2, exp: 'Classical pillars traditionally symbolize higher learning and Academia.' }
+      ]
+    };
 
     const WORD_BUILDER_BANK = {
       foundation: {
@@ -658,7 +772,7 @@
     const READING_BANK = {
       foundation: [
         {
-          title: 'Passage 1: Morning on the AUIS Campus',
+          title: 'Morning on the AUIS Campus',
           text: 'Every morning at 8:00 AM, Aram walks through the main gate of the AUIS campus in Sulaimani. The air is fresh, and the surrounding mountains look bright under the morning sun. Before his first English class starts at 8:30 AM, Aram always visits the campus cafeteria to buy a cup of hot tea and review his vocabulary flashcards. His classmate, Lava, usually joins him at a wooden table near the window. Together, they practice speaking English for twenty minutes so they feel confident during class discussions.',
           questions: [
             { q: 'What time does Aram walk through the main gate of the campus?', options: ['8:30 AM', '8:00 AM', '7:30 AM', '9:00 AM'], answer: 1, exp: 'The first sentence states that Aram walks through the main gate every morning at 8:00 AM.' },
@@ -669,7 +783,7 @@
           ]
         },
         {
-          title: 'Passage 2: The Lost Blue Backpack',
+          title: 'The Lost Blue Backpack',
           text: 'On Tuesday afternoon, Sara finished her computer lab session and hurried home. When she reached her front door, she realized her blue backpack was missing. Inside the bag were her favorite novel, a silver water bottle, and her notebook. Worried, Sara called the university Lost and Found office. A helpful staff member checked the shelf and smiled—a student had found the blue backpack near the science building ten minutes earlier and turned it in safely.',
           questions: [
             { q: 'When did Sara realize her backpack was missing?', options: ['During her morning class', 'When she reached her front door', 'At the bus station', 'Inside the cafeteria'], answer: 1, exp: 'She realized her backpack was missing when she reached her front door.' },
@@ -682,7 +796,7 @@
       ],
       level1: [
         {
-          title: 'Passage 1: The Community Garden Project',
+          title: 'The Community Garden Project',
           text: 'Last spring, a group of students in Sulaimani decided to transform an empty corner of their neighborhood into a community garden. At first, the soil was dry and covered with stones. Every weekend, twenty volunteers cleared rocks, planted tomatoes, mint, and sunflowers, and built a simple drip-irrigation system to save water. By July, the garden was green and thriving. Families shared the fresh vegetables, and children learned how plants grow.',
           questions: [
             { q: 'What was the empty corner like at the beginning?', options: ['Full of tall trees', 'Dry and covered with stones', 'Flooded with rainwater', 'Covered in thick grass'], answer: 1, exp: 'The passage notes that at first, the soil was dry and covered with stones.' },
@@ -693,7 +807,7 @@
           ]
         },
         {
-          title: 'Passage 2: Why Honey Never Spoils',
+          title: 'Why Honey Never Spoils',
           text: 'Archaeologists exploring ancient Egyptian tombs have discovered pots of honey that are over 3,000 years old—and still completely safe to eat! Honey has a unique chemical makeup that prevents bacteria from growing. First, it contains very little moisture, so microorganisms cannot survive inside it. Second, bees add a special enzyme when making honey that creates small amounts of natural hydrogen peroxide. As long as honey is kept in a sealed jar away from water, it can last almost forever.',
           questions: [
             { q: 'How old was the honey found in ancient Egyptian tombs?', options: ['About 300 years old', 'Over 3,000 years old', 'Exactly 1,000 years old', 'Less than 50 years old'], answer: 1, exp: 'Archaeologists discovered pots of honey over 3,000 years old.' },
@@ -706,7 +820,7 @@
       ],
       level2: [
         {
-          title: 'Passage 1: The Power of Sleep on Memory',
+          title: 'The Power of Sleep on Memory',
           text: 'Many university students stay up all night studying before an important exam, believing that extra hours of reading will boost their grades. However, neuroscience research shows that sleep plays a critical role in memory consolidation. During deep sleep, the brain organizes newly learned facts and transfers them from short-term storage into long-term memory. Students who sleep seven to eight hours after studying recall significantly more information than those who sacrifice sleep for late-night cramming.',
           questions: [
             { q: 'What common mistake do many university students make before exams?', options: ['Studying in small groups', 'Staying up all night to study', 'Reviewing notes in the morning', 'Drinking too much water'], answer: 1, exp: 'Many students stay up all night believing extra reading hours will boost grades.' },
@@ -717,7 +831,7 @@
           ]
         },
         {
-          title: 'Passage 2: Vertical Farming in Modern Cities',
+          title: 'Vertical Farming in Modern Cities',
           text: 'As urban populations expand, feeding millions of people without destroying forests has become a major global challenge. Vertical farming offers an innovative solution by growing crops in stacked indoor layers under controlled LED lighting. Because water is recycled continuously in closed loops, vertical farms use up to 95 percent less water than traditional agriculture. Furthermore, since these farms operate inside cities, fresh leafy greens reach local markets within hours of harvest, reducing transportation emissions.',
           questions: [
             { q: 'How are crops grown in vertical farming?', options: ['In stacked indoor layers under LED lighting', 'On floating ocean rafts', 'In vast desert fields', 'Underground without any light'], answer: 0, exp: 'Vertical farming grows crops in stacked indoor layers using controlled LED lighting.' },
@@ -730,7 +844,7 @@
       ],
       level3: [
         {
-          title: 'Passage 1: The Bystander Effect in Psychology',
+          title: 'The Bystander Effect in Psychology',
           text: 'In social psychology, the "bystander effect" describes a surprising phenomenon: individuals are less likely to offer help to a victim when other people are present than when they are alone. Researchers John Darley and Bibb Latané demonstrated that the presence of a crowd creates a "diffusion of responsibility." Each onlooker assumes someone else will intervene, leading everyone to hesitate. Fortunately, awareness of this psychological bias empowers individuals to overcome it; simply making eye contact and assigning a specific task—such as asking one person to call emergency services—breaks the paralysis.',
           questions: [
             { q: 'When are individuals LESS likely to help someone in need according to the bystander effect?', options: ['When they are completely alone', 'When they are trained doctors', 'When other people are present', 'When it is daytime'], answer: 2, exp: 'The bystander effect shows people are less likely to help when others are present.' },
@@ -741,7 +855,7 @@
           ]
         },
         {
-          title: 'Passage 2: Bioluminescence in the Deep Ocean',
+          title: 'Bioluminescence in the Deep Ocean',
           text: 'Below 200 meters in the ocean, sunlight fades into perpetual darkness, yet life thrives through bioluminescence—the biochemical emission of light by living organisms. Roughly 76 percent of deep-sea creatures produce their own light through a reaction between a molecule called luciferin and an enzyme named luciferase. This living light serves diverse evolutionary purposes: anglerfish use glowing lures to attract prey, certain squid release clouds of luminescent fluid to blind predators, and hatchetfish illuminate their bellies to match faint surface light, rendering themselves invisible from below.',
           questions: [
             { q: 'At what ocean depth does sunlight fade into perpetual darkness?', options: ['At 10 meters', 'Below 5,000 meters', 'Below 200 meters', 'At the ocean surface'], answer: 2, exp: 'The first sentence states that sunlight fades below 200 meters.' },
@@ -754,7 +868,7 @@
       ],
       level4: [
         {
-          title: 'Passage 1: The Paradox of Choice',
+          title: 'The Paradox of Choice',
           text: 'Conventional economic theory posits that expanding consumer choice unambiguously enhances individual welfare; after all, more options increase the likelihood of finding an exact match for one’s preferences. Yet psychologist Barry Schwartz argues that beyond a certain threshold, an abundance of choice induces decision paralysis and post-decision regret. When confronted with dozens of nearly identical alternatives, individuals expend excessive cognitive energy weighing opportunity costs. Even after selecting an option, they frequently wonder whether an unchosen alternative might have been superior, thereby diminishing overall satisfaction.',
           questions: [
             { q: 'What does conventional economic theory assume about having more choices?', options: ['It clearly improves individual well-being', 'It always causes severe anxiety', 'It reduces market competition', 'It forces consumers to buy less'], answer: 0, exp: 'Conventional theory posits that expanding choice unambiguously enhances welfare.' },
@@ -765,7 +879,7 @@
           ]
         },
         {
-          title: 'Passage 2: Epigenetics and Environmental Influence',
+          title: 'Epigenetics and Environmental Influence',
           text: 'For decades, genetics was widely viewed as a rigid blueprint determined solely at conception. However, the burgeoning field of epigenetics has revealed that environmental factors—such as nutrition, chronic stress, and exposure to toxins—can attach chemical tags to DNA that turn specific genes "on" or "off" without altering the underlying genetic sequence itself. Remarkably, some of these epigenetic modifications can persist across cell divisions and even be inherited by subsequent generations, demonstrating a dynamic dialogue between our lived environment and our biological inheritance.',
           questions: [
             { q: 'How was genetics traditionally viewed for decades?', options: ['As a rigid blueprint fixed solely at conception', 'As something that changes hourly with weather', 'As unrelated to human health', 'As completely controlled by diet alone'], answer: 0, exp: 'For decades, genetics was viewed as a rigid blueprint determined at conception.' },
@@ -854,7 +968,10 @@
       wbTimer: null,
       wbTimeLeft: 90,
       wbFoundWords: [],
-      wbLettersData: null
+      wbLettersData: null,
+      spinWheelAngle: 0,
+      spinHasSpun: false,
+      spinIsSpinning: false
     };
 
     window.onload = function() {
@@ -948,10 +1065,15 @@
         </div>
       `;
 
+      let levelCountLabel = '10 Questions';
       if (gameId === 'wordbuilder') {
-        document.getElementById('level-subtitle').textContent = 'You have 1.5 minutes to make as many words as you can from 18 letters (3-7 letters long).';
+        document.getElementById('level-subtitle').textContent = 'You have 1.5 minutes to make as many words as you can from 18 randomized letters (3-7 letters long).';
+        levelCountLabel = '1.5 Min Challenge';
+      } else if (gameId === 'picturespin') {
+        document.getElementById('level-subtitle').textContent = 'Every level contains 15 randomized spin questions—spin to reveal a picture and choose the right English name from 3 options.';
+        levelCountLabel = '15 Spin Questions';
       } else {
-        document.getElementById('level-subtitle').textContent = 'Every level contains 10 questions followed by instant grading and mistake explanations.';
+        document.getElementById('level-subtitle').textContent = 'Every level contains 10 randomized questions followed by instant grading and mistake explanations.';
       }
 
       const levelsGrid = document.getElementById('levels-grid');
@@ -977,7 +1099,7 @@
             </p>
           </div>
           <div class="text-xs font-bold text-auis-gold flex items-center justify-between pt-3 border-t border-slate-100 group-hover:border-white/15">
-            <span>${gameId === 'wordbuilder' ? '1.5 Min Challenge' : '10 Questions'}</span>
+            <span>${levelCountLabel}</span>
             <span>Start →</span>
           </div>
         </button>
@@ -995,6 +1117,9 @@
       state.userHistory = [];
       state.scrambleSelected = [];
       state.wbFoundWords = [];
+      state.spinWheelAngle = 0;
+      state.spinHasSpun = false;
+      state.spinIsSpinning = false;
 
       const game = GAMES.find(g => g.id === gameId);
       const level = LEVELS.find(l => l.id === levelId);
@@ -1005,7 +1130,12 @@
 
       if (gameId === 'wordbuilder') {
         state.wbTimeLeft = 90;
-        state.wbLettersData = WORD_BUILDER_BANK[levelId];
+        const rawWB = WORD_BUILDER_BANK[levelId];
+        // Shuffle the 18 letters each time the player enters!
+        state.wbLettersData = {
+          letters: shuffleArray(rawWB.letters),
+          validWords: rawWB.validWords
+        };
         document.getElementById('timer-display-box').classList.remove('hidden');
         document.getElementById('q-counter-text').classList.add('hidden');
         document.getElementById('progress-bar-track').classList.add('hidden');
@@ -1020,36 +1150,44 @@
         document.getElementById('progress-bar-track').classList.remove('hidden');
       }
 
+      // Randomize questions and options every time a game starts!
       if (gameId === 'vocabulary') {
-        state.questions = VOCAB_BANK[levelId].map(item => ({ ...item }));
+        state.questions = shuffleArray(VOCAB_BANK[levelId]).map(item => shuffleOptions(item));
       } else if (gameId === 'grammar') {
-        state.questions = GRAMMAR_BANK[levelId].map(item => ({ ...item }));
+        state.questions = shuffleArray(GRAMMAR_BANK[levelId]).map(item => shuffleOptions(item));
       } else if (gameId === 'spelling') {
-        state.questions = SPELLING_BANK[levelId].map(item => ({ ...item }));
+        state.questions = shuffleArray(SPELLING_BANK[levelId]).map(item => ({ ...item }));
       } else if (gameId === 'reading') {
-        const passages = READING_BANK[levelId];
+        // Shuffle the order of the 2 stories, and shuffle the questions inside each story
+        const shuffledPassages = shuffleArray(READING_BANK[levelId]);
         const flat = [];
-        passages.forEach((p, pIdx) => {
-          p.questions.forEach((qObj, qIdx) => {
+        shuffledPassages.forEach((p, pIdx) => {
+          const shuffledStoryQs = shuffleArray(p.questions);
+          shuffledStoryQs.forEach((qObj, qIdx) => {
+            const shuffledQ = shuffleOptions(qObj);
             flat.push({
               passageIndex: pIdx + 1,
-              passageTitle: p.title,
+              passageTitle: `Passage ${pIdx + 1}: ${p.title}`,
               passageText: p.text,
               questionNumInPassage: qIdx + 1,
-              q: qObj.q,
-              options: qObj.options,
-              answer: qObj.answer,
-              exp: qObj.exp
+              q: shuffledQ.q,
+              options: shuffledQ.options,
+              answer: shuffledQ.answer,
+              exp: shuffledQ.exp
             });
           });
         });
         state.questions = flat;
       } else if (gameId === 'scramble') {
-        state.questions = SCRAMBLE_BANK[levelId].map(item => ({
+        state.questions = shuffleArray(SCRAMBLE_BANK[levelId]).map(item => ({
           ...item,
-          words: [...item.words]
+          words: shuffleArray(item.words)
         }));
+      } else if (gameId === 'picturespin') {
+        state.questions = shuffleArray(PICTURE_SPIN_BANK[levelId]).map(item => shuffleOptions(item));
       }
+
+      document.getElementById('q-total').textContent = state.questions.length;
 
       navigateTo('game');
       renderCurrentQuestion();
@@ -1059,6 +1197,7 @@
       startLevel(state.currentGameId, state.currentLevelId);
     }
 
+    // ==================== WORD BUILDER ENGINE ====================
     function startWordBuilderTimer() {
       if (state.wbTimer) clearInterval(state.wbTimer);
       document.getElementById('time-left').textContent = state.wbTimeLeft;
@@ -1157,7 +1296,6 @@
 
       if (!val) return;
 
-      // Ensure only English letters A-Z
       if (!/^[A-Z]+$/.test(val)) {
         feedbackEl.className = 'text-sm font-bold mb-4 text-red-600';
         feedbackEl.textContent = '❌ Please enter English letters only!';
@@ -1179,7 +1317,6 @@
         return;
       }
 
-      // Check that every letter in the word exists in the 18 available letters (allows double letters like LOOK, COOK)
       const availableSet = new Set(state.wbLettersData.letters);
       let valid = true;
       for (let i = 0; i < val.length; i++) {
@@ -1272,21 +1409,91 @@
       navigateTo('results');
     }
 
+    // ==================== STANDARD & PICTURE SPIN QUESTION RENDERER ====================
     function renderCurrentQuestion() {
       state.answeredCurrent = false;
       state.scrambleSelected = [];
+      state.spinHasSpun = false;
+      state.spinIsSpinning = false;
 
       const idx = state.currentIndex;
       const total = state.questions.length;
       const qData = state.questions[idx];
 
       document.getElementById('q-current').textContent = idx + 1;
+      document.getElementById('q-total').textContent = total;
       document.getElementById('progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
       document.getElementById('feedback-banner').classList.add('hidden');
 
       const container = document.getElementById('question-container');
 
-      if (state.currentGameId === 'vocabulary') {
+      if (state.currentGameId === 'picturespin') {
+        container.innerHTML = `
+          <div class="text-center max-w-xl mx-auto">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-auis-blue/10 text-auis-blue text-xs font-bold uppercase tracking-wider mb-4">
+              Spin the Wheel & Name the Picture
+            </span>
+
+            <!-- Spin Wheel Assembly -->
+            <div class="relative w-52 h-52 sm:w-60 sm:h-60 mx-auto mb-6 flex items-center justify-center">
+              <!-- Top Gold Pointer -->
+              <div class="absolute -top-3 z-20 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-red-600 drop-shadow-md"></div>
+
+              <!-- Rotating Outer Wheel -->
+              <div 
+                id="spin-wheel-disc"
+                style="transform: rotate(${state.spinWheelAngle}deg);"
+                class="wheel-ring w-full h-full rounded-full border-8 border-auis-gold shadow-2xl flex items-center justify-center relative"
+              >
+                <!-- Decorative Spokes -->
+                <div class="absolute inset-0 rounded-full border-4 border-white/20"></div>
+              </div>
+
+              <!-- Center Picture Window -->
+              <div class="absolute inset-0 m-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white border-4 border-auis-blue shadow-xl flex items-center justify-center z-10 overflow-hidden">
+                <span id="spin-mystery-icon" class="text-4xl sm:text-5xl font-black text-auis-gold select-none">?</span>
+                <span id="spin-revealed-emoji" class="hidden text-6xl sm:text-7xl select-none">${qData.emoji}</span>
+              </div>
+            </div>
+
+            <!-- Spin Trigger Button -->
+            <div id="spin-action-area" class="mb-6">
+              <button 
+                id="spin-trigger-btn"
+                onclick="triggerPictureSpin()"
+                class="inline-flex items-center gap-2.5 bg-gradient-to-r from-auis-gold to-auis-goldBright hover:from-auis-goldBright hover:to-auis-gold text-auis-navy font-black text-base sm:text-lg px-9 py-3.5 rounded-2xl shadow-lg transform hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Spin the Wheel</span>
+              </button>
+              <p class="text-xs text-slate-400 mt-2">Click Spin to reveal the picture and unlock the 3 choices!</p>
+            </div>
+
+            <!-- 3 Multiple Choice Options (Hidden until wheel stops) -->
+            <div id="spin-choices-area" class="hidden animate-fade-in">
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-auis-blue mb-4">
+                What is the English name of this picture?
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                ${qData.options.map((opt, optIdx) => `
+                  <button 
+                    id="opt-btn-${optIdx}"
+                    onclick="submitMultipleChoice(${optIdx})"
+                    class="option-btn w-full p-4 rounded-2xl border-2 border-slate-200 hover:border-auis-blue hover:bg-auis-goldLight/60 transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer shadow-sm"
+                  >
+                    <span class="w-8 h-8 rounded-full bg-auis-blue/10 group-hover:bg-auis-blue group-hover:text-white text-auis-blue font-bold text-xs flex items-center justify-center transition-colors">
+                      ${String.fromCharCode(65 + optIdx)}
+                    </span>
+                    <span class="font-bold text-slate-800 text-base sm:text-lg">${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.currentGameId === 'vocabulary') {
         container.innerHTML = `
           <div class="text-center mb-8">
             <span class="inline-block px-3 py-1 rounded-full bg-auis-blue/10 text-auis-blue text-xs font-bold uppercase tracking-wider mb-3">
@@ -1490,6 +1697,57 @@
       }
     }
 
+    // ==================== PICTURE SPIN ACTION ====================
+    function triggerPictureSpin() {
+      if (state.spinIsSpinning || state.spinHasSpun) return;
+      state.spinIsSpinning = true;
+
+      const btn = document.getElementById('spin-trigger-btn');
+      const wheel = document.getElementById('spin-wheel-disc');
+      const mysteryIcon = document.getElementById('spin-mystery-icon');
+      const revealedEmoji = document.getElementById('spin-revealed-emoji');
+
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-60', 'cursor-not-allowed');
+        btn.innerHTML = `<span>Spinning...</span>`;
+      }
+
+      // Rotate several full turns + random angle
+      const extraSpin = 1080 + Math.floor(Math.random() * 360);
+      state.spinWheelAngle += extraSpin;
+      if (wheel) {
+        wheel.style.transform = `rotate(${state.spinWheelAngle}deg)`;
+      }
+
+      // Flash spinning "?" effect
+      let flashCount = 0;
+      const flashInterval = setInterval(() => {
+        flashCount++;
+        if (mysteryIcon) {
+          mysteryIcon.textContent = flashCount % 2 === 0 ? '?' : '✨';
+        }
+      }, 180);
+
+      setTimeout(() => {
+        clearInterval(flashInterval);
+        state.spinIsSpinning = false;
+        state.spinHasSpun = true;
+
+        if (mysteryIcon) mysteryIcon.classList.add('hidden');
+        if (revealedEmoji) {
+          revealedEmoji.classList.remove('hidden');
+          revealedEmoji.classList.add('animate-pop-in');
+        }
+
+        const actionArea = document.getElementById('spin-action-area');
+        if (actionArea) actionArea.classList.add('hidden');
+
+        const choicesArea = document.getElementById('spin-choices-area');
+        if (choicesArea) choicesArea.classList.remove('hidden');
+      }, 2350);
+    }
+
     function submitMultipleChoice(selectedIdx) {
       if (state.answeredCurrent) return;
       state.answeredCurrent = true;
@@ -1506,7 +1764,7 @@
       qData.options.forEach((_, idx) => {
         const btn = document.getElementById(`opt-btn-${idx}`);
         btn.disabled = true;
-        btn.classList.remove('hover:border-auis-blue', 'hover:bg-slate-100/70', 'cursor-pointer');
+        btn.classList.remove('hover:border-auis-blue', 'hover:bg-slate-100/70', 'hover:bg-auis-goldLight/60', 'cursor-pointer');
 
         if (idx === correctIdx) {
           btn.classList.remove('border-slate-200');
@@ -1525,6 +1783,7 @@
       if (state.currentGameId === 'vocabulary') promptLabel = `Meaning of "${qData.word}"`;
       else if (state.currentGameId === 'grammar') promptLabel = `Fix: "${qData.wrong}"`;
       else if (state.currentGameId === 'reading') promptLabel = qData.q;
+      else if (state.currentGameId === 'picturespin') promptLabel = `Picture Spin: ${qData.emoji}`;
 
       state.userHistory.push({
         prompt: promptLabel,
@@ -1592,7 +1851,7 @@
       if (state.scrambleSelected.length === 0) {
         answerZone.innerHTML = `<span class="text-slate-400 text-sm italic">Click words below to place them here...</span>`;
       } else {
-        answerZone.innerHTML = state.scrambleSelected.map((wordIdx, pos) => `
+        answerZone.innerHTML = state.scrambleSelected.map((wordIdx) => `
           <button 
             onclick="toggleScrambleWord(${wordIdx})"
             class="px-4 py-2 rounded-xl bg-auis-blue text-white font-bold text-sm sm:text-base shadow hover:bg-red-600 transition-colors cursor-pointer"
@@ -1679,106 +1938,4 @@
       if (isCorrect) {
         banner.classList.add('bg-emerald-50', 'border-emerald-400');
         icon.classList.add('bg-emerald-600', 'text-white');
-        icon.textContent = '✓';
-        title.className = 'font-serif font-bold text-base sm:text-lg text-emerald-900';
-        title.textContent = 'Excellent! Correct Answer.';
-        text.className = 'text-sm mt-0.5 text-emerald-800';
-        text.textContent = explanationText;
-      } else {
-        banner.classList.add('bg-red-50', 'border-red-400');
-        icon.classList.add('bg-red-600', 'text-white');
-        icon.textContent = '✕';
-        title.className = 'font-serif font-bold text-base sm:text-lg text-red-900';
-        title.textContent = `Not quite — Correct Answer: ${correctAnswerText}`;
-        text.className = 'text-sm mt-0.5 text-red-800';
-        text.textContent = explanationText;
-      }
-
-      nextLabel.textContent = (state.currentIndex === state.questions.length - 1) 
-        ? 'See Final Results' 
-        : 'Next Question';
-    }
-
-    function nextQuestion() {
-      if (state.currentIndex < state.questions.length - 1) {
-        state.currentIndex++;
-        renderCurrentQuestion();
-      } else {
-        showResultsScreen();
-      }
-    }
-
-    function showResultsScreen() {
-      const total = state.questions.length;
-      const score = state.score;
-      const percent = Math.round((score / total) * 100);
-      const game = GAMES.find(g => g.id === state.currentGameId);
-      const level = LEVELS.find(l => l.id === state.currentLevelId);
-
-      document.getElementById('res-badge').textContent = `${game.title} • ${level.name}`;
-      document.getElementById('res-score').textContent = `${score}/${total}`;
-      document.getElementById('res-percent').textContent = `${percent}% Score`;
-
-      let heading = 'Keep Practicing!';
-      let sub = 'Review your mistakes below—every error is a stepping stone to fluency.';
-      if (score === 10) {
-        heading = 'Outstanding! Perfect Score!';
-        sub = 'You mastered every single question in this level. Ready for the next challenge?';
-      } else if (score >= 8) {
-        heading = 'Impressive Work!';
-        sub = 'You have a strong command of this level. Check any minor corrections below.';
-      } else if (score >= 5) {
-        heading = 'Good Progress!';
-        sub = 'Solid effort! Study the corrections below to boost your score even higher.';
-      }
-
-      document.getElementById('res-heading').textContent = heading;
-      document.getElementById('res-sub').textContent = sub;
-
-      document.getElementById('res-counts').innerHTML = `
-        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">✓ ${score} Correct</span>
-        <span class="px-3 py-1 rounded-full bg-red-100 text-red-800">✕ ${total - score} Incorrect</span>
-      `;
-
-      const reviewList = document.getElementById('review-list');
-      reviewList.innerHTML = state.userHistory.map((item, i) => `
-        <div class="p-4 sm:p-5 rounded-2xl border-2 ${item.isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-red-200 bg-red-50/40'}">
-          <div class="flex items-start justify-between gap-3 mb-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg ${item.isCorrect ? 'bg-emerald-600' : 'bg-red-600'} text-white font-bold text-xs flex items-center justify-center shrink-0">
-                ${i + 1}
-              </span>
-              <h4 class="font-serif font-bold text-slate-900 text-sm sm:text-base">${item.prompt}</h4>
-            </div>
-            <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
-              ${item.isCorrect ? 'Correct' : 'Needs Correction'}
-            </span>
-          </div>
-
-          <div class="ml-9 space-y-1.5 text-sm">
-            <div>
-              <span class="font-bold text-slate-500">Your Answer:</span>
-              <span class="font-bold ${item.isCorrect ? 'text-emerald-700' : 'text-red-700 line-through'}">
-                ${item.userAnswer}
-              </span>
-            </div>
-
-            ${!item.isCorrect ? `
-              <div>
-                <span class="font-bold text-slate-500">Correct Answer:</span>
-                <span class="font-bold text-emerald-700">${item.correctAnswer}</span>
-              </div>
-            ` : ''}
-
-            <p class="text-xs sm:text-sm text-slate-600 bg-white/80 p-2.5 rounded-xl border border-slate-200/70 mt-2">
-              <span class="font-bold text-auis-blue">Explanation:</span> ${item.explanation}
-            </p>
-          </div>
-        </div>
-      `).join('');
-
-      navigateTo('results');
-    }
-  </script>
-</body>
-</html>
+        icon.
